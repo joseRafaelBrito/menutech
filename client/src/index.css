@@ -80,4 +80,79 @@
   .hover-scale:hover {
     transform: scale(1.02);
   }
+  
+  /* Page transition animations */
+  .page-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+  }
+  
+  .page-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  /* Navigation active state animations */
+  .nav-item-active {
+    position: relative;
+    background: linear-gradient(135deg, var(--restaurant-accent-blue), var(--restaurant-accent-cyan));
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  
+  .nav-item-active::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: var(--restaurant-accent-cyan);
+    border-radius: 0 4px 4px 0;
+  }
+  
+  /* Content area transitions */
+  .content-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Loading state animations */
+  .loading-shimmer {
+    background: linear-gradient(90deg, 
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
