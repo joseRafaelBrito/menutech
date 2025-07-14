@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 18%, 12%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 6%, 25%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 18%, 12%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 16%, 20%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 6%, 25%);
+  --input: hsl(240, 6%, 25%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 6%, 25%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 6%, 25%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.5rem;
+  
+  /* Custom restaurant theme colors */
+  --restaurant-bg: hsl(240, 18%, 12%);
+  --restaurant-card: hsl(240, 16%, 20%);
+  --restaurant-sidebar: hsl(240, 12%, 16%);
+  --restaurant-accent-blue: hsl(207, 90%, 54%);
+  --restaurant-accent-cyan: hsl(187, 85%, 53%);
+  --restaurant-orange: hsl(25, 95%, 53%);
+  --restaurant-yellow: hsl(45, 93%, 47%);
+}
+
+.dark {
+  --background: hsl(240, 18%, 12%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 6%, 25%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 18%, 12%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 16%, 20%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 6%, 25%);
+  --input: hsl(240, 6%, 25%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 6%, 25%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 6%, 25%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(207, 90%, 54%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--restaurant-bg);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  .sidebar-transition {
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .hover-scale {
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+}
