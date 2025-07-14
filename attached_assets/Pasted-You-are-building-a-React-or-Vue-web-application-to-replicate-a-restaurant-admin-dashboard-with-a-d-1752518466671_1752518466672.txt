@@ -1,0 +1,32 @@
+You are building a React (or Vue) web application to replicate a restaurant admin dashboard with a dark theme, sidebar navigation, top bar, KPI cards, menus, balance panel, and “Popular Dishes” gallery — matching this screenshot: [insert screenshot URL or embed].
+
+### Requirements:
+1. **Layout & Structure**  
+   - **Sidebar** on the left with icons + menu items: Dashboard, Orders, Menus, Categories, Customers, Table Reservation, Order Management, POS, Feedback System, Support Desk.  
+   - **Top bar** above main content with a hamburger menu toggle, brand logo, country selector, search field, and user avatar/name.
+
+2. **Main Dashboard Area**  
+   - **Banner section**: large hero area labeled “Delicious Food Menu … up to 50% off” with an "Order Now" button and sample image.  
+   - **Category section**: horizontal carousel of category cards (Pizza, Chicken, Beverage, Bakery, Cake, Burger, Beverage).  
+   - **Online ordering** section: grid of dish cards showing image, name, price, rating, order count, and an “Order” button or icon.  
+   - **Popular Dishes** section: similar card grid with “order” buttons.
+
+3. **Right Sidebar / Panel**  
+   - **Balance card**: shows a balance amount (e.g., $12,000) with “Top-up” and “Transfer” buttons.  
+   - **Address card**: displays address, sample Lorem Ipsum, and “Add Details” / “Add Note”.  
+   - **Cart summary**: list of items with name, quantity selector, price, service fee, and total + “Checkout” button.
+
+4. **Design**  
+   - Dark theme (#1E1E2F background), accent colors in blue/cyan.  
+   - Rounded corners on cards and panels.  
+   - Use Material-UI v5 or Tailwind CSS with React for styling.
+
+5. **Responsive behavior**  
+   - Sidebar collapses into a hamburger menu on mobile.  
+   - Content adjusts accordingly with stacking and fluid grids.
+
+6. **Mock data**  
+   - Use JS arrays (e.g., categories, dishes, cart items).  
+   - Include price, rating, order count, image URL placeholders.
+
+7. **Folder structure**  
