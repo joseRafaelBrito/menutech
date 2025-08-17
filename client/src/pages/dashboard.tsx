@@ -14,13 +14,17 @@ import Menus from "./menus";
 import Orders from "./orders";
 
 // Dashboard content component
-function DashboardContent() {
+function DashboardContent({
+  onNavigateToMenus,
+}: {
+  onNavigateToMenus: () => void;
+}) {
   return (
     <>
       <HeroBanner />
       <CategorySection />
       <OnlineOrdering />
-      <PopularDishes />
+      <PopularDishes onNavigateToMenus={onNavigateToMenus} />
     </>
   );
 }
@@ -31,10 +35,14 @@ function OrderManagement() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">Order Management</h1>
-        <p className="text-gray-400">Advanced order tracking and management tools</p>
+        <p className="text-gray-400">
+          Advanced order tracking and management tools
+        </p>
       </div>
       <div className="bg-gray-800 rounded-lg p-8 text-center">
-        <p className="text-gray-400">Order Management features coming soon...</p>
+        <p className="text-gray-400">
+          Order Management features coming soon...
+        </p>
       </div>
     </div>
   );
@@ -45,7 +53,9 @@ function POS() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">Point of Sale</h1>
-        <p className="text-gray-400">Process in-restaurant orders and payments</p>
+        <p className="text-gray-400">
+          Process in-restaurant orders and payments
+        </p>
       </div>
       <div className="bg-gray-800 rounded-lg p-8 text-center">
         <p className="text-gray-400">POS system coming soon...</p>
@@ -73,7 +83,9 @@ function SupportDesk() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">Support Desk</h1>
-        <p className="text-gray-400">Customer support and helpdesk management</p>
+        <p className="text-gray-400">
+          Customer support and helpdesk management
+        </p>
       </div>
       <div className="bg-gray-800 rounded-lg p-8 text-center">
         <p className="text-gray-400">Support desk coming soon...</p>
@@ -90,7 +102,11 @@ export default function Dashboard() {
   const renderContent = () => {
     switch (activeSection) {
       case "dashboard":
-        return <DashboardContent />;
+        return (
+          <DashboardContent
+            onNavigateToMenus={() => setActiveSection("menus")}
+          />
+        );
       case "orders":
         return <Orders />;
       case "menus":
@@ -110,7 +126,11 @@ export default function Dashboard() {
       case "support":
         return <SupportDesk />;
       default:
-        return <DashboardContent />;
+        return (
+          <DashboardContent
+            onNavigateToMenus={() => setActiveSection("menus")}
+          />
+        );
     }
   };
 
@@ -119,16 +139,16 @@ export default function Dashboard() {
   return (
     <div className="flex h-screen overflow-hidden bg-[#1E1E2F]">
       {/* Sidebar */}
-      <Sidebar 
-        isOpen={sidebarOpen} 
+      <Sidebar
+        isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         activeSection={activeSection}
         onSectionChange={setActiveSection}
       />
-      
+
       {/* Sidebar Overlay for Mobile */}
       {isMobile && sidebarOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
@@ -138,12 +158,12 @@ export default function Dashboard() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        
+
         {/* Main Dashboard Content */}
         <main className="flex-1 overflow-x-hidden overflow-y-auto">
           <div className="flex">
             {/* Main Content */}
-            <div 
+            <div
               className={`flex-1 p-6 page-fade-in content-transition ${
                 shouldShowRightSidebar ? "" : "max-w-full"
               }`}
@@ -153,7 +173,7 @@ export default function Dashboard() {
             >
               {renderContent()}
             </div>
-            
+
             {/* Right Sidebar - only show on dashboard */}
             {shouldShowRightSidebar && (
               <div className="transition-transform duration-300 ease-in-out">

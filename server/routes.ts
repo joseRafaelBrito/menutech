@@ -53,6 +53,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/dishes/extended", async (req, res) => {
+    try {
+      const dishes = await storage.getDishesExtended();
+      res.json(dishes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch extended dishes" });
+    }
+  });
+
+  app.get("/api/dishes/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const dish = await storage.getDishExtended(id);
+      if (dish) {
+        res.json(dish);
+      } else {
+        res.status(404).json({ message: "Dish not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch dish" });
+    }
+  });
+
   // Cart
   app.get("/api/cart/:userId", async (req, res) => {
     try {
