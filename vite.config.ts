@@ -7,7 +7,7 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Allow overriding base path via env for different hosts (Render vs GitHub Pages)
-const BASE_PATH = process.env.VITE_BASE_PATH ?? "/menutech/";
+const BASE_PATH = process.env.VITE_BASE_PATH ?? "/";
 
 export default defineConfig({
 	base: BASE_PATH,

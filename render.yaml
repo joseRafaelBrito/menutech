@@ -3,5 +3,8 @@ services:
     name: restaurant-dashboard
     env: node
     plan: free
-    buildCommand: npm install && npm run build:client
+    envVars:
+      - key: VITE_BASE_PATH
+        value: /
+    buildCommand: npm install && npm run build
     startCommand: npm start
